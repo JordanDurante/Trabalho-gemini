@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  # Define o serviço da nossa aplicação web
+  web:
+    # Constrói a imagem a partir do Dockerfile no diretório atual
+    build: .
+    # Mapeia a porta 8000 do seu computador para a porta 80 do contêiner
+    ports:
+      - "8000:80"
+    # Monta o diretório atual como um volume dentro do contêiner
+    # Isso permite que alterações no código sejam refletidas sem precisar reconstruir a imagem
+    volumes:
+      - .:/var/www/html
